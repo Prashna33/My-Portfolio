@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Prashna Malla | Full Stack Developer</title>
+<link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=100&id=N5H8YRvduAGy&format=png&color=000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{'rose':'#e8637a','blush':'#f9dde2','sage':'#2d6a4f','mint':'#a8d5ba','cream':'#fdf8f0','petal':'#fce4ec'},fontFamily:{cormorant:['Cormorant Garamond','serif'],poppins:['Poppins','sans-serif']}}}}
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#fdf8f0;overflow-x:hidden}
+::selection{background:#f9dde2;color:#2d6a4f}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#a8d5ba;border-radius:4px}
+nav{position:fixed;top:0;width:100%;z-index:50;transition:all .4s}
+nav.glassy{background:rgba(253,248,240,.88);backdrop-filter:blur(16px);box-shadow:0 2px 30px rgba(45,106,79,.08)}
+.flower{position:relative;width:120px;height:120px;margin:0 auto}
+.flower .p{position:absolute;width:52px;height:52px;background:linear-gradient(135deg,#f9dde2,#e8637a);border-radius:0 100% 0 100%;opacity:.85;transform-origin:60px 60px}
+.flower .p:nth-child(1){transform:rotate(0deg)}
+.flower .p:nth-child(2){transform:rotate(72deg)}
+.flower .p:nth-child(3){transform:rotate(144deg)}
+.flower .p:nth-child(4){transform:rotate(216deg)}
+.flower .p:nth-child(5){transform:rotate(288deg)}
+.flower .center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;background:linear-gradient(135deg,#ffe082,#ffca28);border-radius:50%;box-shadow:0 4px 16px rgba(255,202,40,.4)}
+@keyframes petalSway{0%,100%{transform:rotate(var(--r)) scale(1)}50%{transform:rotate(calc(var(--r) + 4deg)) scale(1.04)}}
+.flower .p:nth-child(1){animation:petalSway 3s ease-in-out infinite;--r:0deg}
+.flower .p:nth-child(2){animation:petalSway 3s .15s ease-in-out infinite;--r:72deg}
+.flower .p:nth-child(3){animation:petalSway 3s .3s ease-in-out infinite;--r:144deg}
+.flower .p:nth-child(4){animation:petalSway 3s .45s ease-in-out infinite;--r:216deg}
+.flower .p:nth-child(5){animation:petalSway 3s .6s ease-in-out infinite;--r:288deg}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.float-anim{animation:float 5s ease-in-out infinite}
+.blob-wrap{position:relative;width:260px;height:260px}
+.blob-bg{position:absolute;inset:0;border-radius:60% 40% 50% 50%/50% 60% 40% 50%;background:linear-gradient(135deg,#a8d5ba,#f9dde2);animation:morph 8s ease-in-out infinite}
+@keyframes morph{0%,100%{border-radius:60% 40% 50% 50%/50% 60% 40% 50%}33%{border-radius:40% 60% 60% 40%/60% 40% 60% 40%}66%{border-radius:50% 50% 40% 60%/40% 60% 50% 50%}}
+.blob-wrap img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 12px 40px rgba(45,106,79,.15);z-index:2}
+.fbadge{position:absolute;z-index:3;background:white;border-radius:12px;padding:.55rem 1rem;box-shadow:0 8px 24px rgba(45,106,79,.13);font-size:.75rem;font-weight:600;white-space:nowrap}
+@keyframes fbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.skill-card{background:white;border-radius:20px;padding:1.8rem;border:1.5px solid rgba(168,213,186,.25);transition:all .3s;box-shadow:0 4px 20px rgba(45,106,79,.06)}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(45,106,79,.12);border-color:rgba(168,213,186,.5)}
+.skill-bar-track{height:5px;background:#f0ede8;border-radius:99px;overflow:hidden}
+.skill-bar{height:100%;border-radius:99px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.proj-card{background:white;border-radius:20px;overflow:hidden;border:1.5px solid rgba(168,213,186,.2);transition:all .35s;box-shadow:0 4px 20px rgba(45,106,79,.06)}
+.proj-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(45,106,79,.14)}
+.proj-overlay{position:absolute;inset:0;background:rgba(45,106,79,.82);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.proj-card:hover .proj-overlay{opacity:1}
+.proj-thumb img{transition:transform .4s}
+.proj-card:hover .proj-thumb img{transform:scale(1.07)}
+.bg-petal{position:fixed;pointer-events:none;font-size:1.2rem;opacity:.12;animation:bgPetal linear infinite;z-index:0}
+@keyframes bgPetal{0%{transform:translateY(-40px) rotate(0deg);opacity:.15}100%{transform:translateY(105vh) rotate(540deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}
+.rd4{transition-delay:.32s}.rd5{transition-delay:.4s}.rd6{transition-delay:.48s}
+.clink{display:flex;align-items:center;gap:.7rem;padding:1rem 1.4rem;border:1.5px solid rgba(168,213,186,.4);border-radius:14px;text-decoration:none;font-weight:500;font-size:.88rem;transition:all .25s;background:white}
+.clink:hover{border-color:#2d6a4f;background:#f0faf5;color:#2d6a4f;transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,106,79,.1)}
+.tag{padding:.28rem .85rem;border-radius:99px;font-size:.72rem;font-weight:600;border:1.5px solid}
+#typed-text{color:#2d6a4f;font-weight:600}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(253,248,240,.97);z-index:49;flex-direction:column;align-items:center;justify-content:center;gap:2rem;backdrop-filter:blur(12px)}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:#1a1a1a;text-decoration:none}
+.mob-menu a:hover{color:#e8637a}
+@media(max-width:768px){
+  .hero-grid{flex-direction:column-reverse;text-align:center}
+  .hero-grid .blob-wrap{margin:0 auto}
+  .about-grid{flex-direction:column}
+  section{padding:4rem 1.5rem}
+  nav .nav-links{display:none}
+  nav .hamburger{display:flex!important}
+}
+</style>
+</head>
+<body class="bg-cream">
+
+<div class="bg-petal" style="left:7%;animation-duration:14s;animation-delay:0s">🌸</div>
+<div class="bg-petal" style="left:25%;animation-duration:18s;animation-delay:4s">🌺</div>
+<div class="bg-petal" style="left:55%;animation-duration:12s;animation-delay:8s">🌷</div>
+<div class="bg-petal" style="left:78%;animation-duration:16s;animation-delay:2s">🌸</div>
+<div class="bg-petal" style="left:92%;animation-duration:13s;animation-delay:6s">🌼</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="max-w-6xl mx-auto px-6 py-3 flex justify-between items-center">
+    <a href="#home" class="font-cormorant text-2xl font-bold text-sage">Prashna <span class="text-rose italic">Malla</span></a>
+    <ul class="nav-links flex gap-8 list-none">
+      <li><a href="#home" class="text-gray-600 hover:text-sage text-sm font-medium transition-colors">Home</a></li>
+      <li><a href="#about" class="text-gray-600 hover:text-sage text-sm font-medium transition-colors">About</a></li>
+      <li><a href="#skills" class="text-gray-600 hover:text-sage text-sm font-medium transition-colors">Skills</a></li>
+      <li><a href="#projects" class="text-gray-600 hover:text-sage text-sm font-medium transition-colors">Projects</a></li>
+      <li><a href="#contact" class="text-gray-600 hover:text-sage text-sm font-medium transition-colors">Contact</a></li>
+    </ul>
+    <button class="hamburger hidden items-center justify-center w-9 h-9 rounded-full border border-gray-200 text-gray-600" onclick="document.getElementById('mobMenu').classList.add('open')">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button onclick="document.getElementById('mobMenu').classList.remove('open')" class="absolute top-5 right-6 text-3xl text-gray-500">✕</button>
+  <a href="#home" onclick="document.getElementById('mobMenu').classList.remove('open')">Home</a>
+  <a href="#about" onclick="document.getElementById('mobMenu').classList.remove('open')">About</a>
+  <a href="#skills" onclick="document.getElementById('mobMenu').classList.remove('open')">Skills</a>
+  <a href="#projects" onclick="document.getElementById('mobMenu').classList.remove('open')">Projects</a>
+  <a href="#contact" onclick="document.getElementById('mobMenu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="min-h-screen flex items-center pt-20 pb-10 px-6 relative z-10">
+  <div class="max-w-6xl mx-auto w-full">
+    <div class="hero-grid flex items-center justify-between gap-12">
+      <div class="flex-1 max-w-xl">
+        <div class="inline-flex items-center gap-2 bg-white border border-mint/40 rounded-full px-4 py-2 text-xs font-semibold text-sage mb-7 shadow-sm">
+          <span class="w-2 h-2 bg-mint rounded-full animate-pulse"></span>
+          Available for opportunities
+        </div>
+        <h1 class="font-cormorant text-6xl md:text-7xl font-bold leading-tight text-gray-800 mb-4">
+          Hi, I'm <span class="text-rose italic">Prashna</span><br>Malla
+        </h1>
+        <p class="text-gray-500 text-lg mb-3 font-light">
+          I'm a <span id="typed-text"></span><span class="inline-block w-0.5 h-5 bg-sage ml-0.5 animate-pulse align-middle"></span>
+        </p>
+        <p class="text-gray-400 text-sm leading-relaxed mb-9 max-w-md">
+          I craft beautiful digital experiences that are thoughtfully designed, carefully built, and genuinely enjoyable to use. From the first line of code to the final pixel, I believe every detail matters. Great software should not only work flawlessly but also feel smooth, look stunning, and leave a lasting impression on every user who interacts with it.
+        </p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#projects" class="bg-sage text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-green-800 transition-all hover:shadow-lg hover:-translate-y-0.5 transform">View Projects</a>
+          <a href="#contact" class="border-2 border-sage text-sage px-7 py-3 rounded-full text-sm font-semibold hover:bg-sage hover:text-white transition-all hover:-translate-y-0.5 transform">Contact Me</a>
+        </div>
+      </div>
+      <div class="relative flex-shrink-0">
+        <div class="flower float-anim mb-4">
+          <div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div><div class="p"></div>
+          <div class="center"></div>
+        </div>
+        <div class="blob-wrap mx-auto mt-2">
+          <div class="blob-bg"></div>
+          <img src="https://i.pinimg.com/736x/e3/20/0a/e3200ab1d8e92d4ae1ae0f9e16d4e5ad.jpg" alt="Prashna Malla"/>
+          <div class="fbadge" style="top:-10px;right:-20px;animation:fbFloat 4s ease-in-out infinite;color:#2d6a4f">
+            <span class="block text-xl font-bold font-cormorant leading-none">2+</span>Years Exp.
+          </div>
+          <div class="fbadge" style="bottom:10px;left:-25px;animation:fbFloat 4s 2s ease-in-out infinite;color:#e8637a">
+            <span class="block text-xl font-bold font-cormorant leading-none">15+</span>Projects
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-6 bg-white relative z-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="text-rose text-xs font-semibold tracking-widest uppercase mb-2">Who I am</p>
+      <h2 class="font-cormorant text-5xl font-bold text-gray-800">About Me</h2>
+      <div class="w-14 h-0.5 bg-gradient-to-r from-rose to-blush mx-auto mt-3"></div>
+    </div>
+    <div class="about-grid flex gap-14 items-center">
+      <div class="text-center flex-shrink-0 reveal">
+        <div class="blob-wrap mx-auto">
+          <div class="blob-bg"></div>
+          <img src="https://scontent.fktm9-2.fna.fbcdn.net/v/t1.15752-9/650335433_1260971678761819_3976922026736569535_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_ohc=AThHhGs1e88Q7kNvwHj81AH&_nc_oc=AdqIp2WMN7EVSodRuIi0JP9WM4tfDdF8fcU1Fim6kYGjoLLy0p_SaouffuZpYSqQfwDWaNLVUHNxF20_ROP9Ctct&_nc_zt=23&_nc_ht=scontent.fktm9-2.fna&_nc_ss=8&oh=03_Q7cD4wEqRuRpxtDdbYPOzHaRFhxvGOrFeoHGb3LbwKL9JEdnow&oe=69E35088" alt="Prashna Malla"/>
+        </div>
+      </div>
+      <div class="flex-1">
+        <p class="text-gray-500 leading-relaxed mb-4 reveal rd1">
+          I am a passionate full stack developer who genuinely loves what I do. I enjoy turning ideas into real, working products that people actually use and enjoy. I work mostly with <strong class="text-gray-700 font-medium">PHP, Laravel, Vue.js, HTML, CSS, JavaScript and C#</strong>, and I am always learning something new to sharpen my skills further.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-4 reveal rd2">
+          Most of my projects have been built during my college journey, and I am proud of every single one of them. College taught me not just how to write code but how to think like a developer, break down complex problems, and build solutions that are clean, efficient and maintainable.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-6 reveal rd3">
+          I care deeply about user experience and the small details that make a big difference. Whether it is improving performance, designing a better user flow, or writing cleaner code, I always aim to deliver work that feels polished and complete. I am excited to keep growing, keep building, and eventually work on projects that make a real impact.
+        </p>
+        <div class="grid grid-cols-2 gap-4 reveal rd4">
+          <div class="text-center bg-cream rounded-2xl p-5 border border-mint/20">
+            <div class="font-cormorant text-4xl font-bold text-rose" id="s1">0</div>
+            <div class="text-xs text-gray-400 mt-1 font-medium">Projects Completed</div>
+          </div>
+          <div class="text-center bg-cream rounded-2xl p-5 border border-mint/20">
+            <div class="font-cormorant text-4xl font-bold text-sage" id="s2">0</div>
+            <div class="text-xs text-gray-400 mt-1 font-medium">Years of Learning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 px-6 bg-cream relative z-10">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="text-rose text-xs font-semibold tracking-widest uppercase mb-2">What I know</p>
+      <h2 class="font-cormorant text-5xl font-bold text-gray-800">My Garden of Skills</h2>
+      <div class="w-14 h-0.5 bg-gradient-to-r from-rose to-blush mx-auto mt-3"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <!-- Frontend -->
+      <div class="skill-card reveal rd1">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blush to-rose/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-800">Frontend</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag text-rose border-rose/30 bg-blush/50">Vue.js</span>
+          <span class="tag text-rose border-rose/30 bg-blush/50">React</span>
+          <span class="tag text-rose border-rose/30 bg-blush/50">HTML</span>
+          <span class="tag text-rose border-rose/30 bg-blush/50">CSS</span>
+          <span class="tag text-rose border-rose/30 bg-blush/50">JavaScript</span>
+          <span class="tag text-rose border-rose/30 bg-blush/50">Tailwind</span>
+        </div>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>HTML / CSS</span><span>92%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-blush to-rose" data-w="92"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>JavaScript</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-blush to-rose" data-w="85"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Vue.js</span><span>88%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-blush to-rose" data-w="88"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Backend -->
+      <div class="skill-card reveal rd2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-mint/40 to-sage/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-800">Backend</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag text-sage border-sage/30 bg-mint/20">PHP</span>
+          <span class="tag text-sage border-sage/30 bg-mint/20">Laravel</span>
+          <span class="tag text-sage border-sage/30 bg-mint/20">Python</span>
+          <span class="tag text-sage border-sage/30 bg-mint/20">C#</span>
+          <span class="tag text-sage border-sage/30 bg-mint/20">Node.js</span>
+        </div>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>PHP / Laravel</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-mint to-sage" data-w="85"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Python</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-mint to-sage" data-w="80"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>C#</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-mint to-sage" data-w="70"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div class="skill-card reveal rd3">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-300/40 flex items-center justify-center">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-800">Database</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag text-purple-600 border-purple-300/50 bg-purple-50">MySQL</span>
+          <span class="tag text-purple-600 border-purple-300/50 bg-purple-50">MongoDB</span>
+          <span class="tag text-purple-600 border-purple-300/50 bg-purple-50">PostgreSQL</span>
+        </div>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>MySQL</span><span>88%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-purple-200 to-purple-500" data-w="88"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>MongoDB</span><span>72%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-purple-200 to-purple-500" data-w="72"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>PostgreSQL</span><span>65%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-purple-200 to-purple-500" data-w="65"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="skill-card reveal rd4">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-100 to-yellow-300/50 flex items-center justify-center">
+            <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-gray-800">Tools & DevOps</h3>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="tag text-yellow-700 border-yellow-300/50 bg-yellow-50">Git</span>
+          <span class="tag text-yellow-700 border-yellow-300/50 bg-yellow-50">Docker</span>
+          <span class="tag text-yellow-700 border-yellow-300/50 bg-yellow-50">AWS</span>
+          <span class="tag text-yellow-700 border-yellow-300/50 bg-yellow-50">Jupyter</span>
+        </div>
+        <div class="space-y-3">
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Git / GitHub</span><span>92%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-yellow-200 to-yellow-500" data-w="92"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>Docker</span><span>64%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-yellow-200 to-yellow-500" data-w="64"></div></div></div>
+          <div><div class="flex justify-between text-xs text-gray-400 mb-1"><span>AWS</span><span>58%</span></div><div class="skill-bar-track"><div class="skill-bar bg-gradient-to-r from-yellow-200 to-yellow-500" data-w="58"></div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-24 px-6 bg-white relative z-10">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <p class="text-rose text-xs font-semibold tracking-widest uppercase mb-2">What I've built</p>
+      <h2 class="font-cormorant text-5xl font-bold text-gray-800">My Garden Projects</h2>
+      <div class="w-14 h-0.5 bg-gradient-to-r from-rose to-blush mx-auto mt-3"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="proj-card reveal rd1">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://img.pikbest.com/wp/202346/e-commerce-website-experience-in-latvia-3d-rendered-illustration-for-social-media-and-websites_9731359.jpg!w700wp" class="w-full h-full object-cover" alt="E-Commerce"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/E-commerce-Shopping-Site" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">E-Commerce Platform</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Full-stack online store with payment integration and inventory management.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-rose border-rose/25 bg-blush/50">Vue.js</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">JavaScript</span>
+            <span class="tag text-purple-500 border-purple-200 bg-purple-50">CSS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal rd2">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://www.informatica.com/content/dam/informatica-com/en/image/misc/data-visualization-962721460.jpg" class="w-full h-full object-cover" alt="Data Visualization"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/Data-visualization-" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">Data Visualization</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Data science projects using pandas, numpy, matplotlib and more for visual insights.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-rose border-rose/25 bg-blush/50">Python</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">Jupyter</span>
+            <span class="tag text-yellow-600 border-yellow-200 bg-yellow-50">PyCharm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal rd3">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://s3.amazonaws.com/assets.cce.cornell.edu/slides/83648/image/sized/Farmland_Rental.jpg?1615919182" class="w-full h-full object-cover" alt="Land Rental"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/Land-Rental-System" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">Land Rental System</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Python-based system to rent and sell land. Users can search for properties by location.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-purple-600 border-purple-200 bg-purple-50">Python</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">GitHub</span>
+            <span class="tag text-rose border-rose/25 bg-blush/50">PyCharm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal rd4">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://www150.statcan.gc.ca/n1/pub/75-006-x/2023001/article/00011/c-g/c-g03-eng.png" class="w-full h-full object-cover" alt="Mental Disorder"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/mental-disorder-detection" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">Mental Disorder Detection</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Classifies posts into "Stress" or "No Stress" using three ML prediction models.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-rose border-rose/25 bg-blush/50">Python</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">ML</span>
+            <span class="tag text-purple-600 border-purple-200 bg-purple-50">NLP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal rd5">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://bestmamba.com/wp-content/uploads/2023/07/Top-Printers-for-Ecommerce.jpg" class="w-full h-full object-cover" alt="Printer"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/Printer-E-commerce-website" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">Printer E-Commerce</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Printer selling website with clean product showcase and cart experience.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-rose border-rose/25 bg-blush/50">HTML</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">CSS</span>
+            <span class="tag text-yellow-600 border-yellow-200 bg-yellow-50">JavaScript</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-card reveal rd6">
+        <div class="proj-thumb h-44 relative overflow-hidden">
+          <img src="https://kvadrat.az/uploads/articles/674b66d290fcd.jpg.pagespeed.ce.ukJuXEOkOy.jpg" class="w-full h-full object-cover" alt="Backend"/>
+          <div class="proj-overlay">
+            <a href="https://github.com/Prashna33/My-backend" target="_blank" class="bg-white text-sage px-4 py-2 rounded-full text-xs font-bold hover:scale-105 transition-transform">View on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="p-5">
+          <h3 class="font-semibold text-gray-800 mb-1.5">Backend API</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3">Backend API integrated with the frontend. Handles auth, data flow, and server logic.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="tag text-purple-600 border-purple-200 bg-purple-50">REST API</span>
+            <span class="tag text-sage border-sage/25 bg-mint/20">Backend</span>
+            <span class="tag text-rose border-rose/25 bg-blush/50">Auth</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 px-6 bg-cream relative z-10">
+  <div class="max-w-2xl mx-auto text-center">
+    <div class="reveal">
+      <p class="text-rose text-xs font-semibold tracking-widest uppercase mb-2">Get in touch</p>
+      <h2 class="font-cormorant text-5xl font-bold text-gray-800 mb-3">Let's Grow Together</h2>
+      <div class="w-14 h-0.5 bg-gradient-to-r from-rose to-blush mx-auto mb-6"></div>
+      <p class="text-gray-400 text-sm leading-relaxed mb-10">Ready to plant the seeds of your next project? Whether it is a small seedling idea or a full garden vision, let's cultivate something beautiful together.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center reveal rd2">
+      <a href="mailto:prashnamalla@email.com" class="clink text-gray-700">
+        <svg class="w-5 h-5 text-rose" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        Send an Email
+      </a>
+      <a href="https://github.com/Prashna33" target="_blank" class="clink text-gray-700">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub — Prashna33
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-6 px-6 bg-white border-t border-gray-100 text-center z-10 relative">
+  <p class="text-gray-400 text-sm">Made with 🌸 by <span class="text-sage font-medium">Prashna Malla</span> &nbsp;|&nbsp; © <span id="yr"></span></p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('glassy', window.scrollY > 50);
+});
+const words = ['Full-Stack Developer.','Laravel Expert.','Vue.js Enthusiast.','Problem Solver.','Creative Coder.'];
+let wi=0, ci=0, del=false;
+const el = document.getElementById('typed-text');
+function type(){
+  const w = words[wi];
+  if(!del){ el.textContent = w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1500);return;} }
+  else { el.textContent = w.slice(0,--ci); if(ci===0){del=false;wi=(wi+1)%words.length;} }
+  setTimeout(type, del?55:95);
+}
+type();
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const barObs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(b=>{ b.style.width=b.dataset.w+'%'; });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:.3});
+document.querySelectorAll('.skill-card').forEach(c=>barObs.observe(c));
+function countUp(id,end,suffix,dec=0){
+  const el=document.getElementById(id);
+  let i=0,steps=60,dur=1500;
+  const t=setInterval(()=>{
+    i++;const v=end*(i/steps);
+    el.textContent=(dec?v.toFixed(1):Math.round(v))+suffix;
+    if(i>=steps){el.textContent=(dec?end.toFixed(1):end)+suffix;clearInterval(t);}
+  },dur/steps);
+}
+const cObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){countUp('s1',15,'+');countUp('s2',2,'+');cObs.disconnect();}});
+},{threshold:.5});
+cObs.observe(document.getElementById('about'));
+</script>
+</body>
+</html>
